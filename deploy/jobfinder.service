@@ -1,0 +1,12 @@
+[Unit] 
+Description=Student Job Finder (gunicorn) 
+After=network.target 
+
+[service] 
+User=ubuntu
+WorkingDirectory=/home/ubuntu/jobfinder 
+ExecStart=/home/ubuntu/jobfinder/venv/bin/gunicorn app:app 
+Restart=always 
+
+[Install] 
+WantedBy=multi-user.target 
