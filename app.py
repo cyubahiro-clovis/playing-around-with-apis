@@ -41,12 +41,12 @@ def search_jobs():
                                headers=headers, timeout=20) 
     except requests.exceptions.Timeout: 
         return jsonify(error="The job service is too slow."), 504
-    except requests. exceptions.RequestException: 
+    except requests.exceptions.RequestException: 
         return jsonify(error="Cannot reach the job service."), 502 
 
     if response.status_code == 429: 
         return jsonify(error="Search limit reached. Try later."), 429  
-    if response.status_code != 200: 
+    if response.status_code != 200:
         app.logger.error("Jsearch said %s", response.status_code)  
         return jsonify(error="The job service had a problem."), 502 
     data =response.json().get("data", {}) 

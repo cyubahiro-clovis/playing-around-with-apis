@@ -1,0 +1,71 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1"> 
+        <title>Student Job Finder</title> 
+        <link rel="stylesheet" 
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap"> 
+        <link rel="stylesheet" href="/static/style.css"> 
+    </head>
+    <body> 
+        <header class="hero"> 
+            <div class="wrap">
+                <h1>Internships and first jobs for students</h1>
+                <p>Search live job listings in Rwanda and other countries.
+                    Then filter them, sort them, and apply on the employer's site.</p>
+                <form id="search-form">
+                    <input id="query" value="internship" maxlength="100"
+                    aria-label="Job to search for"
+                    placeholder="Job title or field, e.g. Automation engineer"> 
+                    <select id="country" aria-label="Country">
+                        <option value="rw">Rwanda</option>
+                        <option value="ke">Kenya</option>
+                        <option value="ug">Uganda</option>
+                        <option value="tz">Tanzania</option>
+                        <option value="ng">Nigeria</option>
+                        <option value="gh">Ghana</option>
+                        <option value="za">South Africa</option>
+                        <option value="us">United States</option>
+                        <option value="ca">Canada</option>
+                    </select>
+                    <button id="search-button">Search jobs</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="wrap">
+            <div class="tools">
+                <input id="keyword" aria-label="Filter by keyword"
+                placeholder="Filter by keyword"> 
+                <select id="type" aria-label="Job type"> 
+                    <option value="">All job types</option>
+                </select>
+                <select id="city" aria-label="City">
+                    <option value="">All cities</option>
+                </select>
+                <select id="sort" aria-label="Sort jobs">
+                    <option value="best">Sort: best match</option>
+                    <option value="title">Sort: job title A to Z</option>
+                    <option value="company">Sort: company A to Z</option>
+                    <option value="newest">Sort: newest first</option>
+                </select>
+                <label class="check">
+                    <input type="checkbox" id="remote"> Remote only
+                </label>
+            </div>
+
+            <p id="status" role="status"></p> 
+            <div id="results"></div> 
+            <button id="more" hidden>Load more jobs</button>
+        </main>
+
+        <footer class="wrap">
+            <p>Job data from
+                <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch">JSearch</a>
+                by OpenWeb Ninja, through RapidAPI. Built by Clovis Cyubahiro MWISENEZA.</p>
+        </footer>
+
+        <script src="/static/script.js"></script>
+    </body>
+</html>
