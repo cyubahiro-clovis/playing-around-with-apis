@@ -236,3 +236,66 @@ footer {
         flex: 1 1 100%; 
     } 
 } 
+
+.summary {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 4px 32px; 
+    padding: 20px 0 4px;
+} 
+
+.hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #566179;  
+}
+
+.summary h2 {
+    font-size: 1rem; 
+    margin: 12px 0 6px; 
+}
+
+.bar-row {
+    display: grid; 
+    grid-template-columns: 7rem 1fr 2rem; 
+    align-items: center; 
+    gap: 10px;
+    width: 100%; 
+    padding: 6px 8px; 
+    border-color: transparent; 
+    background: transparent; 
+    text-align: left; 
+    cursor: pointer; 
+} 
+
+.bar-row:hover {
+    background: #ffffff; 
+} 
+
+.bar-row[aria-pressed="true"] {
+    border-color: #14213d; 
+    background: #ffffff;
+    font-weight: 700;
+} 
+
+.bar-label {
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    white-space: nowrap;
+} 
+
+.bar {
+    height: 12px; 
+    background: #e1e9f6; 
+} 
+
+.bar span {
+    display: block; 
+    height: 100%; 
+    border-radius: 0 4px 4px 0;
+    background: #1f5fbf;
+}
+
+.bar-count {
+    text-align: right;
+}

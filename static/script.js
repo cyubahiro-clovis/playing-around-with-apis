@@ -23,7 +23,8 @@ form.addEventListener("submit", function (event) {
     alljobs = []; 
     nextCursor = null; 
     results.innerHTML = ""; 
-    moreButton.hidden = true; 
+    moreButton.hidden = true;
+    summary.hidden = true;  
     loadJobs();
 }); 
 
@@ -54,6 +55,7 @@ async function loadJobs() {
         alljobs = alljobs.concat(data.jobs); 
         nextCursor = data.cursor; 
         fillChoices(); 
+        drawChart(); 
         showJobs(); 
     } catch (error) {
         console.error(error); 
@@ -93,6 +95,7 @@ function showJobs() {
 
     results.innerHTML = jobs.map(makeCard).join(""); 
     moreButton.hidden = !nextCursor; 
+    markBars();
 
     if (alljobs.length === 0) {
         showMessage("No jobs found. Try a broader word, like internship, " +
@@ -211,5 +214,58 @@ function safe(value) {
 function safeLink(url) {
     return url && url.startsWith("http") ? safe(url) : ""; 
 } 
+
+const summary = document.getElementById("summary"); 
+const typeBars = document.getElementById("type-bars"); 
+const cityBars = document.getElementById("city-bars"); 
+
+typeBars.addEventListener("click", function (event) {
+    pickBar(event, typeSelect); 
+}); 
+cityBars.addEventListener ("click", function (event) {
+    pickBar(event, citySelect); 
+}); 
+
+function drawChart() {
+    summary.hidden = alljobs.length === 0;
+    const types = alljobs.map(function (job){
+        return job.job_employment_type; 
+    }); 
+    drawBars(typeBars, types); 
+    drawBars(cityBars, alljobs.map(cityOf));
+} 
+
+function drawBars(box, values) {
+    const counts = {}; 
+    values.forEach(function (value) {
+        if (value) counts[value] = (counts[value] || 0) + 1;
+    }); 
+    const names = Object.keys(counts).sort(function (a, b) {
+        return counts[b] - counts[a] || a.localeCompare(b);
+    }).slice(0, 5); 
+    box.innerHTML = names.map(function (name) {
+        const width = Math.round(counts[name] / counts[names[0]] * 100); 
+        return '<button class="bar-row" data-name="' + safe(name) + '">' + 
+        '<span class="bar-label">' + safe(name) + "</span>" + 
+        '<span class="bar"><span style="width:' + width + '%">' + 
+        "</span></span>" + 
+        '<span class="bar-count">' + counts[name] + "</span></button>"; 
+    }).join("");
+}
+
+function pickBar(event, select) {
+    const row = event.target.closest(".bar-row"); 
+    if (!row) return; 
+    const name = row.dataset.name; 
+    select.value = select.value === name ? "" : name; 
+    showJobs(); 
+} 
+
+function markBars() {
+    document.querySelectorAll(".bar-row").forEach(function (row) {
+        const select = typeBars.contains(row) ? typeSelect : citySelect; 
+        row.setAttribute("aria-pressed", select.value === row.dataset.name); 
+    }); 
+}
 
 loadJobs(); 
