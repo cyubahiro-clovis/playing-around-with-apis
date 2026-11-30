@@ -4,7 +4,7 @@ Search live internships and first jobs for students in Rwanda and other
 countries, filter and sort them, and apply on the employer's site.
 
 - **Live site:** https://www.clovistek.tech
-- **Demo video:** (link added after recording)
+- **Demo video:** https://youtu.be/5Ta3L96gfd0
 - **Repository:** https://github.com/cyubahiro-clovis/playing-around-with-apis
 
 ## Why this app
